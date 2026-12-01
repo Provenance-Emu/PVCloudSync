@@ -52,7 +52,7 @@ let binaryTargets: [Target] = binaryRelease.map { release in
 
 let package = Package(
     name: "PVCloudSync",
-    platforms: [.iOS(.v17), .tvOS(.v17), .macOS(.v14)],
+    platforms: [.iOS(.v17), .tvOS(.v17), .macOS(.v14), .visionOS(.v1), .watchOS(.v10)],
     // Product names are the same in both modes, so consumers never change.
     products: buildFromSource ? [
         .library(name: "PVCloudSync", type: libraryTypeFor("PVCloudSync"), targets: ["PVCloudSync"]),
@@ -62,9 +62,8 @@ let package = Package(
         .library(name: "PVLibraryMetadata", targets: ["PVLibraryMetadata"])
     ],
     dependencies: [
-        // 1.0.3 is the first PVSyncRules release with a prebuilt framework. An older one
-        // would be compiled into PVCloudSync's own framework.
-        .package(url: "https://github.com/Provenance-Emu/PVSyncRules.git", .upToNextMajor(from: "1.0.3"))
+        // 1.0.6 includes the watchOS and visionOS binary slices used here.
+        .package(url: "https://github.com/Provenance-Emu/PVSyncRules.git", .upToNextMajor(from: "1.0.6"))
     ],
     targets: buildFromSource ? sourceTargets : binaryTargets
 )
