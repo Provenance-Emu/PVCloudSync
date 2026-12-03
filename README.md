@@ -66,3 +66,7 @@ packages again.
 To release, run **Release XCFramework** from the Actions tab with the new version. Do not
 push version tags by hand: such a tag has no binary and builds from source.
 [How releases work](https://github.com/Provenance-Emu/.github/blob/main/docs/xcframework-releases.md).
+
+## Signed CloudKit entitlements
+
+The independent `PVSignedCloudEntitlements` product exposes `SignedCloudKitEntitlements.allowsCloudKit(identifier:)` to iFly and iCube. It reads the main executable before CloudKit initialization. The source and its tests retain their iCube copyright and [GPL-2.0-or-later license](Licenses/PVSignedCloudEntitlements.txt).

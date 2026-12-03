@@ -31,8 +31,10 @@ let syncRules: Target.Dependency = .product(name: "PVSyncRules", package: "PVSyn
 
 let sourceTargets: [Target] = [
     module(.target(name: "PVLibraryMetadata")),
+    module(.target(name: "PVSignedCloudEntitlements")),
     module(.target(name: "PVCloudSync", dependencies: [syncRules]))
 ] + (buildingRelease ? [] : [
+    .testTarget(name: "PVSignedCloudEntitlementsTests", dependencies: ["PVSignedCloudEntitlements"]),
     .testTarget(name: "PVLibraryMetadataTests", dependencies: ["PVLibraryMetadata"], resources: [.copy("Fixtures")]),
     .testTarget(name: "PVCloudSyncTests", dependencies: ["PVCloudSync", syncRules])
 ])
@@ -55,9 +57,11 @@ let package = Package(
     platforms: [.iOS(.v17), .tvOS(.v17), .macOS(.v14), .visionOS(.v1), .watchOS(.v10)],
     // Product names are the same in both modes, so consumers never change.
     products: buildFromSource ? [
+        .library(name: "PVSignedCloudEntitlements", type: libraryTypeFor("PVSignedCloudEntitlements"), targets: ["PVSignedCloudEntitlements"]),
         .library(name: "PVCloudSync", type: libraryTypeFor("PVCloudSync"), targets: ["PVCloudSync"]),
         .library(name: "PVLibraryMetadata", type: libraryTypeFor("PVLibraryMetadata"), targets: ["PVLibraryMetadata"])
     ] : [
+        .library(name: "PVSignedCloudEntitlements", targets: ["PVSignedCloudEntitlements"]),
         .library(name: "PVCloudSync", targets: ["PVCloudSync", "PVCloudSyncDependencies"]),
         .library(name: "PVLibraryMetadata", targets: ["PVLibraryMetadata"])
     ],
