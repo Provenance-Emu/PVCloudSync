@@ -31,7 +31,7 @@ let syncRules: Target.Dependency = .product(name: "PVSyncRules", package: "PVSyn
 
 let sourceTargets: [Target] = [
     module(.target(name: "PVLibraryMetadata")),
-    module(.target(name: "PVSignedCloudEntitlements")),
+    module(.target(name: "PVSignedCloudEntitlements", resources: [.copy("Resources/COPYING.txt")])),
     module(.target(name: "PVCloudSync", dependencies: [syncRules]))
 ] + (buildingRelease ? [] : [
     .testTarget(name: "PVSignedCloudEntitlementsTests", dependencies: ["PVSignedCloudEntitlements"]),

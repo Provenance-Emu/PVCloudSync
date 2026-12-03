@@ -69,4 +69,4 @@ push version tags by hand: such a tag has no binary and builds from source.
 
 ## Signed CloudKit entitlements
 
-The independent `PVSignedCloudEntitlements` product exposes `SignedCloudKitEntitlements.allowsCloudKit(identifier:)` to iFly and iCube. It reads the main executable before CloudKit initialization. The source and its tests retain their iCube copyright and [GPL-2.0-or-later license](Licenses/PVSignedCloudEntitlements.txt).
+The independent `PVSignedCloudEntitlements` product exposes `SignedCloudKitEntitlements.allowsCloudKit(identifier:)` to iFly and iCube. It reads the main executable before CloudKit initialization. The source and its tests retain their iCube copyright and [GPL-2.0-or-later license](Sources/PVSignedCloudEntitlements/Resources/COPYING.txt).
